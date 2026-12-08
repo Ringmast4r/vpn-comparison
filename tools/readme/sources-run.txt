@@ -1,0 +1,31 @@
+ok    W1   9 of 9 quotes  https://www.wireguard.com/
+ok    W2   7 of 7 quotes  https://www.wireguard.com/protocol/
+ok    W3   4 of 4 quotes  https://www.wireguard.com/known-limitations/
+ok    W4   1 of 1 quotes  https://www.wireguard.com/performance/
+ok    W5   2 of 2 quotes  https://www.wireguard.com/quickstart/
+ok    W6   1 of 1 quotes  https://www.wireguard.com/install/
+ok    S1   5 of 5 quotes  https://strongswan.org/
+ok    S2   6 of 6 quotes  https://docs.strongswan.org/docs/latest/howtos/introduction.html
+ok    S3   3 of 3 quotes  https://docs.strongswan.org/docs/latest/features/natTraversal.html
+ok    S4   3 of 3 quotes  https://docs.strongswan.org/docs/latest/swanctl/swanctlConf.html
+ok    S5   2 of 2 quotes  https://docs.strongswan.org/docs/latest/features/ietf.html
+ok    S6   1 of 1 quotes  https://docs.strongswan.org/docs/latest/interop/windowsClients.html
+ok    S7   1 of 1 quotes  https://docs.strongswan.org/docs/latest/interop/ios.html
+ok    S8   1 of 1 quotes  https://docs.strongswan.org/docs/latest/os/androidVpnClient.html
+ok    S9   1 of 1 quotes  https://docs.strongswan.org/docs/latest/config/quickstart.html
+ok    S10  2 of 2 quotes  https://github.com/strongswan/strongswan/blob/6.2.0/NEWS
+ok    S11  1 of 1 quotes  https://docs.strongswan.org/docs/latest/config/proposals.html
+ok    O1   17 of 17 quotes  https://openvpn.net/community-docs/community-articles/openvpn-2-7-manual.html
+ok    O2   6 of 6 quotes  https://github.com/OpenVPN/openvpn/blob/v2.7.10/README.dco.md
+ok    O3   1 of 1 quotes  https://github.com/OpenVPN/openvpn/blob/v2.7.10/COPYING
+ok    O4   1 of 1 quotes  https://github.com/OpenVPN/openvpn/blob/v2.7.10/PORTS
+ok    C1   1 of 1 quotes  https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html
+ok    C2   1 of 1 quotes  https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-tunnel-authentication-options.html
+ok    C3   2 of 2 quotes  https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
+ok    C4   1 of 1 quotes  https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+ok    C5   2 of 2 quotes  https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+ok    C6   2 of 2 quotes  https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/vpn/vpn-connection-type
+ok    C7   2 of 2 quotes  https://support.apple.com/guide/deployment/vpn-overview-depae3d361d0/web
+ok    C8   1 of 1 quotes  https://csrc.nist.gov/pubs/sp/800/77/r1/final
+
+29 pages, 87 quotes, 0 problems

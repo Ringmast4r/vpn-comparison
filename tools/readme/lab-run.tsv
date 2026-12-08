@@ -1,0 +1,67 @@
+0.31	VPN // Comparison lab 0.1.0
+0.31	two offices and a made-up internet on this machine, joined three ways
+0.31	
+0.31	  pc-a 10.1.0.10 -- office-a 192.0.2.1 == internet == 198.51.100.1 office-b -- pc-b 10.2.0.10
+0.31	
+0.31	no tunnel
+2.29	  ok    pc-a pings pc-b               0 of 3 answered, as it should be
+2.32	        the internet could read       3 of 3: 10.1.0.10 > 10.2.0.10: ICMP echo request
+2.32	
+2.33	WireGuard   wireguard-tools v1.0.20210914, Linux 6.18.58.1
+3.16	  ok    first answer after            4 packets (UDP 51820 x4)
+4.22	  ok    pc-a pings pc-b               3 of 3 answered
+4.26	  ok    the internet could read       nothing; it saw UDP 51820 x6, like this one:
+4.27	        192.0.2.1.51820 > 198.51.100.1.51820: UDP, length 128
+4.29	        an 84-byte ping on the wire   156 bytes
+4.29	        settings you write            10, in 2 files
+4.29	  office-a$ wg show
+4.29	      interface: wg0
+4.29	        public key: B8n2t9M5GN0J9AFbnSg/Bpzq/I/sDhzQbsHW0wBnsAQ=
+4.29	        private key: (hidden)
+4.29	        listening port: 51820
+4.29	      
+4.29	      peer: D882FosrS8N4qOdJkoQi9rLnQsU8OnbTUjodWxRhdHk=
+4.29	        endpoint: 198.51.100.1:51820
+4.29	        allowed ips: 10.2.0.0/24
+4.29	        latest handshake: 1 second ago
+4.29	        transfer: 604 B received, 660 B sent
+6.21	
+7.07	strongSwan   strongSwan 5.9.13, Linux 6.18.58.1
+9.25	  ok    first answer after            6 packets (UDP 500 x2, UDP 4500 x2, ESP x2)
+10.30	  ok    pc-a pings pc-b               3 of 3 answered
+10.32	  ok    the internet could read       nothing; it saw ESP x6, like this one:
+10.33	        192.0.2.1 > 198.51.100.1: ESP(spi=0xc655b203,seq=0x2), length 120
+10.34	        an 84-byte ping on the wire   140 bytes
+10.34	        settings you write            26, in 2 files
+10.34	  office-a$ swanctl --list-sas
+10.63	      office-b: #1, ESTABLISHED, IKEv2, 0326c65883865c9a_i* 7eab19f73f76e6dc_r
+10.63	        local  'office-a.example' @ 192.0.2.1[4500]
+10.63	        remote 'office-b.example' @ 198.51.100.1[4500]
+10.63	        AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/ECP_256
+10.63	        established 2s ago, rekeying in 13216s
+10.63	        lan-to-lan: #2, reqid 1, INSTALLED, TUNNEL, ESP:AES_GCM_16-128
+10.63	          installed 2s ago, rekeying in 3259s, expires in 3958s
+10.63	          in  cb5e1427,    336 bytes,     4 packets,     1s ago
+10.63	          out c655b203,    336 bytes,     4 packets,     1s ago
+10.63	          local  10.1.0.0/24
+10.63	          remote 10.2.0.0/24
+11.03	
+11.05	OpenVPN   OpenVPN 2.6.19, Linux 6.18.58.1
+13.10	  ok    first answer after            11 packets (UDP 1194 x11)
+14.05	  ok    pc-a pings pc-b               3 of 3 answered
+14.08	  ok    the internet could read       nothing; it saw UDP 1194 x6, like this one:
+14.09	        192.0.2.1.1194 > 198.51.100.1.1194: UDP, length 108
+14.11	        an 84-byte ping on the wire   136 bytes
+14.11	        settings you write            18, in 2 files
+14.11	  office-a$ grep -E 'ovpn-dco|Peer Conn|Data Channel: c|Completed' openvpn.log | cut -d' ' -f4-
+14.12	      Note: Kernel support for ovpn-dco missing, disabling data channel offload.
+14.12	      [office-b] Peer Connection Initiated with [AF_INET]198.51.100.1:1194
+14.12	      Initialization Sequence Completed
+14.12	      Data Channel: cipher 'AES-256-GCM', peer-id: 0
+14.34	
+14.34	  side by side                        WireGuard       strongSwan      OpenVPN         
+14.34	  settings you write                  10              26              18              
+14.34	  packets until the first answer      4               6               11              
+14.34	  an 84-byte ping on the wire         156 bytes       140 bytes       136 bytes       
+14.34	
+14.34	every tunnel carried the pings, and the internet could read none of them

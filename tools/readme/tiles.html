@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VPN // Comparison: the README tiles</title>
+<!-- One tile for each thing the repository does, and the strip at the foot. capture_tiles.py photographs them at 2x on a
+     transparent page. Nothing in the terminal windows is typed here by hand:
+       lab-run.tsv        one real run of lab/lab.sh, written by record_lab.sh. A window shows the lines between data-from and data-to,
+                          or the lines that match data-only
+       sources-run.txt    what tools/check_sources.py printed, written by capture_tiles.py
+     The list in the first tile is the README's own table, shortened. -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  :root { --accent: #52B1E0; --hot: #7fd0f8; --ink: #eef5fa; --soft: #b7c6d2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; width: 1240px; background: #000; color: var(--ink); font: 400 16px/1.6 'DM Mono', monospace; display: grid; gap: 24px; }
+  .tile { position: relative; width: 1200px; height: 400px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(82,177,224,.36);
+    background: radial-gradient(620px 300px at var(--gx, 70%) 74%, rgba(82,177,224,.34), transparent 72%), linear-gradient(180deg, #04070a 0%, #07111a 62%, #04080c 100%); }
+  .tile canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .text { position: absolute; left: 50px; top: 0; bottom: 0; width: 478px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .flip .text { left: auto; right: 44px; }
+  .no { font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: .20em; color: var(--hot); }
+  .no b { font-weight: 500; color: var(--soft); padding: 0 .15em; }
+  h3 { margin: 16px 0 14px; font: 700 35px/1.10 'Cinzel Decorative', serif; letter-spacing: .01em; color: #fff; text-shadow: 0 0 26px rgba(82,177,224,.70), 0 2px 0 rgba(0,0,0,.5); }
+  p { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.58; letter-spacing: -.012em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font-weight: 500; font-size: 13px; line-height: 1; padding: 8px 11px; border-radius: 7px; color: #c9ebff; background: rgba(82,177,224,.13); border: 1px solid rgba(82,177,224,.62); white-space: nowrap; }
+  .stage { position: absolute; right: 22px; top: 0; bottom: 0; width: 640px; perspective: 1500px; perspective-origin: 50% 45%; z-index: 2; }
+  .flip .stage { right: auto; left: 22px; }
+  .win { position: absolute; border-radius: 12px; overflow: hidden; background: #060a0e; transform: rotateX(4deg) rotateY(-11deg);
+    box-shadow: 0 0 0 1.5px rgba(120,200,245,.38), 0 44px 50px -22px #000, 0 0 90px -14px rgba(82,177,224,.72); }
+  .flip .win { transform: rotateX(4deg) rotateY(11deg); }
+  .bar { height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: linear-gradient(180deg, #14222d, #0c161e); border-bottom: 1px solid rgba(120,200,245,.20); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #2c4252; flex: none; }
+  .bar i:first-child { background: var(--accent); box-shadow: 0 0 7px var(--accent); }
+  .bar span { margin-left: 8px; font-weight: 500; font-size: 11.5px; line-height: 1; color: #9cc3da; white-space: nowrap; }
+  pre { margin: 0; padding: 12px 14px 14px; font: 400 11.2px/1.50 'DM Mono', monospace; color: #dfeaf2; white-space: pre; overflow: hidden; }
+  pre.wrap { white-space: pre-wrap; word-break: break-all; }
+  pre u { text-decoration: none; color: var(--hot); }
+  pre b { font-weight: 500; color: #fff; }
+  pre s { text-decoration: none; color: #6ee79a; }
+  pre em { font-style: normal; color: #ff8a7a; }
+  pre i { font-style: normal; color: #7f97a8; }
+  .list { padding: 14px 18px 16px; }
+  .list div { display: flex; align-items: baseline; gap: 12px; font-size: 13.2px; line-height: 2.02; white-space: nowrap; border-bottom: 1px solid rgba(120,200,245,.10); }
+  .list div:last-child { border-bottom: 0; }
+  .list span { flex: 1; color: #dfeaf2; overflow: hidden; }
+  .list b { font-weight: 500; color: var(--hot); }
+  .list b.s { color: #f2c36b; }
+  .list b.o { color: #fff; }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.09), transparent 32%); pointer-events: none; }
+  .foot { position: relative; width: 1200px; height: 190px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(82,177,224,.36);
+    background: radial-gradient(520px 170px at 24% 82%, rgba(82,177,224,.40), transparent 72%), linear-gradient(180deg, #04070a 0%, #07111a 70%, #04080c 100%); }
+  .foot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foot img { position: absolute; left: 70px; top: 12px; height: 166px; z-index: 2; }
+  .foot div { position: absolute; left: 486px; right: 40px; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+  .foot strong { font: 700 32px/1 'Cinzel Decorative', serif; letter-spacing: .03em; color: #fff; text-shadow: 0 0 24px rgba(82,177,224,.80); white-space: nowrap; }
+  .foot strong em { font-style: normal; color: var(--hot); padding: 0 .1em; }
+  .foot small { margin-top: 17px; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: .15em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .foot small em { font-style: normal; color: var(--hot); padding: 0 .35em; }
+</style>
+</head>
+<body>
+
+<section class="tile" id="tile-short-answer">
+  <div class="text">
+    <div class="no">01 <b>//</b> the_short_answer</div>
+    <h3>Which one, and when</h3>
+    <p>Pick by the job, not by the name. Ten jobs, each with the VPN to use for it and the reason in the project's own words.</p>
+    <div class="chips"><span>10 jobs</span><span>3 VPNs</span><span>every reason linked</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 26px; top: 34px; width: 596px"><div class="bar"><i></i><i></i><i></i><span>README.md &gt; the_short_answer</span></div>
+      <div class="list">
+        <div><span>Two networks, and both ends are yours</span><b>WireGuard</b></div>
+        <div><span>Your network to AWS, Azure or Google Cloud</span><b class="s">strongSwan</b></div>
+        <div><span>The VPN client the laptop or phone already has</span><b class="s">strongSwan</b></div>
+        <div><span>From a network that only lets web traffic out</span><b class="o">OpenVPN</b></div>
+        <div><span>A whole Ethernet network, not only IP</span><b class="o">OpenVPN</b></div>
+        <div><span>A rulebook names the algorithms, or names IPsec</span><b class="s">strongSwan</b></div>
+        <div><span>Phones that hop between Wi-Fi and mobile data</span><b>WireGuard</b></div>
+        <div><span>A private front door for a server at home</span><b>WireGuard</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-wireguard">
+  <div class="text">
+    <div class="no">02 <b>//</b> wireguard</div>
+    <h3>WireGuard: the least to write</h3>
+    <p>Each office has one key pair and the other office's public key. Nothing was sent until the first ping. Then two packets of handshake, and the answer came back.</p>
+    <div class="chips"><span>10 settings</span><span>4 packets to the first answer</span><span>UDP only</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 26px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>sudo ./lab/lab.sh wireguard</span></div><pre data-from="^WireGuard " data-to="^$"></pre></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-strongswan">
+  <div class="text">
+    <div class="no">03 <b>//</b> strongswan</div>
+    <h3>strongSwan: the one the other end speaks</h3>
+    <p>IPsec is what AWS, Azure, Google Cloud and the clients built into Windows and Apple devices speak. Four packets of key exchange, then ESP, which has no port at all.</p>
+    <div class="chips"><span>26 settings</span><span>UDP 500 + 4500 + ESP</span><span>IKEv2</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 12px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>sudo ./lab/lab.sh strongswan</span></div><pre data-from="^strongSwan " data-to="^$" style="font-size: 10.9px; line-height: 1.44"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-openvpn">
+  <div class="text">
+    <div class="no">04 <b>//</b> openvpn</div>
+    <h3>OpenVPN: the one that can use TCP</h3>
+    <p>A program of its own, built on TLS. The only one of the three that runs over TCP, on port 443 if it must, and the only one that can carry Ethernet.</p>
+    <div class="chips"><span>18 settings</span><span>UDP or TCP</span><span>tun or tap</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 56px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>sudo ./lab/lab.sh openvpn</span></div><pre class="wrap" data-from="^OpenVPN " data-to="^$"></pre></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-on-the-wire">
+  <div class="text">
+    <div class="no">05 <b>//</b> on_the_wire</div>
+    <h3>What an outsider sees</h3>
+    <p>A capture runs on the made-up internet between the offices. With no tunnel it reads who talks to whom. With any of the three it sees two public addresses and a port or a protocol, and nothing else.</p>
+    <div class="chips"><span>tcpdump</span><span>0 readable packets</span><span>3 of 3</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 50px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>docs/lab-run.txt, the lines about the outsider</span></div><pre data-only="^no tunnel|could read|^        [0-9]+\.|^(WireGuard|strongSwan|OpenVPN) " style="font-size: 10.9px"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-side-by-side">
+  <div class="text">
+    <div class="no">06 <b>//</b> side_by_side</div>
+    <h3>Measured, not repeated</h3>
+    <p>The lab counts what can be counted: the settings you write, the packets until the first answer, the size of a ping on the wire. It ends with status 0 only if all three tunnels work and nothing was readable.</p>
+    <div class="chips"><span>14 seconds</span><span>5 namespaces</span><span>exit status 0</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 34px; width: 604px; filter: brightness(.78)"><div class="bar"><i></i><i></i><i></i><span>sudo ./lab/lab.sh</span></div><pre data-from="^VPN // Comparison lab" data-to="^WireGuard " style="font-size: 10px"></pre></div>
+    <div class="win" style="left: 30px; top: 214px; width: 596px"><div class="bar"><i></i><i></i><i></i><span>the end of the same run</span></div><pre data-from="^  side by side" data-to="^never$" style="font-size: 10.8px"></pre></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-sources">
+  <div class="text">
+    <div class="no">07 <b>//</b> sources</div>
+    <h3>Every claim has its source</h3>
+    <p>Each claim sits next to the sentence it rests on, from the project's own page. A script reads the pages again and looks for every quoted sentence, so you can see what has changed since we wrote this.</p>
+    <div class="chips"><span id="n-pages"></span><span id="n-quotes"></span><span id="n-problems"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 40px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>python3 tools/check_sources.py</span></div><pre id="sources" style="font-size: 10.2px"></pre></div>
+  </div>
+</section>
+
+<section class="foot" id="foot">
+  <img id="cut" alt="">
+  <div><strong>VPN<em>//</em>Comparison</strong><small>Ringmast4r<em>·</em>read the source<em>·</em>run the lab</small></div>
+</section>
+
+<script type="module">
+  // the picture behind every tile: the mouths of three tunnels, and packets in the air
+  const rand = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  document.querySelectorAll('.tile, .foot').forEach((tile, k) => {
+    const foot = tile.className === 'foot', W = 1200, H = tile.offsetHeight, c = document.createElement('canvas'), x = c.getContext('2d'), r = rand(90 + k * 7);
+    const gx = foot ? 0.24 : tile.classList.contains('flip') ? 0.30 : 0.70;
+    tile.style.setProperty('--gx', gx * 100 + '%');
+    c.width = W * 2; c.height = H * 2; x.scale(2, 2); tile.prepend(c);
+    for (let i = 0; i < 9; i++) {                                   // hoops, one behind the other
+      const s = 0.25 + i * 0.26, a = 0.34 * (1 - i / 9) ** 1.4;
+      x.beginPath(); x.ellipse(W * gx, H * 0.80, 210 * s, 150 * s, 0, 0, Math.PI * 2);
+      x.strokeStyle = `rgba(82,177,224,${a})`; x.lineWidth = 1.4; x.stroke();
+    }
+    for (let i = 0; i < (foot ? 50 : 90); i++) {
+      const px = W * (gx + (r() + r() - 1) * 0.62), py = H * (0.05 + 0.92 * r()), s = 0.6 + 2.2 * r() ** 3, g = x.createRadialGradient(px, py, 0, px, py, s * 3);
+      g.addColorStop(0, `rgba(${200 + 55 * r()},240,255,${0.35 + 0.5 * r()})`); g.addColorStop(0.3, 'rgba(82,177,224,.28)'); g.addColorStop(1, 'rgba(82,177,224,0)'); x.fillStyle = g; x.fillRect(px - 9, py - 9, 18, 18);
+    }
+  });
+
+  // the terminal windows: lines of the recorded run, coloured but not changed
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const paint = line => esc(line)
+    .replace(/^(\s*)(ok)(\s)/, '$1<s>$2</s>$3').replace(/^(\s*)(FAIL)(\s)/, '$1<em>$2</em>$3')
+    .replace(/^(\s*office-a\$)( .*)$/, '<u>$1</u><b>$2</b>')
+    .replace(/^(WireGuard|strongSwan|OpenVPN|no tunnel|VPN \/\/ Comparison lab|  side by side)(.*)$/, '<b>$1</b><i>$2</i>')
+    .replace(/^(every tunnel carried.*)$/, '<s>$1</s>');
+  const run = (await (await fetch('lab-run.tsv')).text()).replace(/\n$/, '').split('\n').map(l => l.slice(l.indexOf('\t') + 1));
+  for (const pre of document.querySelectorAll('pre[data-from], pre[data-only]')) {
+    let lines;
+    if (pre.dataset.only) lines = run.filter(l => new RegExp(pre.dataset.only).test(l));
+    else {
+      const from = run.findIndex(l => new RegExp(pre.dataset.from).test(l));
+      let to = run.findIndex((l, i) => i > from && new RegExp(pre.dataset.to).test(l));
+      lines = run.slice(from, to < 0 ? run.length : to);
+    }
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    pre.innerHTML = lines.map(paint).join('\n');
+  }
+  const checked = (await (await fetch('sources-run.txt')).text()).trim().split('\n');
+  const total = checked[checked.length - 1].match(/(\d+) pages, (\d+) quotes, (\d+) problems/);
+  document.getElementById('sources').innerHTML = [...checked.slice(0, 12), '...', checked[checked.length - 1]]
+    .map(l => esc(l).replace(/^(ok)(\s)/, '<s>$1</s>$2').replace(/(https:\S+)$/, '<i>$1</i>').replace(/^(\d+ pages.*)$/, '<b>$1</b>')).join('\n');
+  document.getElementById('n-pages').textContent = total[1] + ' pages';
+  document.getElementById('n-quotes').textContent = total[2] + ' quotes';
+  document.getElementById('n-problems').textContent = total[3] + ' problems';
+
+  // nothing may be cut off: the capture stops when a text is wider or taller than its window
+  window.tooBig = () => [...document.querySelectorAll('pre, .list span')].filter(p => p.scrollWidth > p.clientWidth + 1)
+    .map(p => p.textContent.slice(0, 50) + ': ' + p.scrollWidth + ' > ' + p.clientWidth)
+    .concat([...document.querySelectorAll('.tile .win')].filter(w => w.offsetTop + w.offsetHeight > 392).map(w => w.closest('.tile').id + ': window ends at ' + (w.offsetTop + w.offsetHeight)));
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
