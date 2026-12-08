@@ -27,7 +27,7 @@ you@lab:~$ cat vpn-comparison.txt
   STATUS:    [ 0.1.0 ] read and run on December 8, 2026
 ```
 
-Three free programs build an encrypted tunnel between two places: strongSwan, which speaks IPsec, the standard that firewalls and clouds speak; WireGuard; and OpenVPN. Most comparisons of them repeat each other. This one says which to use for which job, puts each claim next to the sentence it rests on, and comes with a lab that builds the same tunnel all three ways so you can look for yourself.
+Three free programs build an encrypted tunnel between two places: strongSwan, which speaks IPsec, the standard that firewalls and clouds speak; WireGuard; and OpenVPN. This guide says which to use for which job, puts each claim next to the sentence it rests on, and comes with a lab that builds the same tunnel all three ways so you can look for yourself.
 
 `Linux` [`strongSwan`](https://strongswan.org/) [`WireGuard`](https://www.wireguard.com/) [`OpenVPN`](https://openvpn.net/community/) `IPsec` `IKEv2` `Network namespaces` `Bash` `VPN` `Comparison` - three ways to build a tunnel, side by side, with a lab that runs them.
 
